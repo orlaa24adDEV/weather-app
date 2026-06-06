@@ -7,7 +7,7 @@ interface ForecastCardProps {
 }
 
 export default function ForecastCard({ data }: ForecastCardProps) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const days = groupByDay(data.list)
 
   return (
@@ -25,7 +25,7 @@ export default function ForecastCard({ data }: ForecastCardProps) {
               className="bg-white/30 backdrop-blur rounded-xl p-4 text-center shadow-sm border border-blue-100/50 transition-all duration-200 hover:scale-[1.05] dark:bg-white/5 dark:border-blue-800/30"
             >
               <p className="font-semibold mb-1 text-blue-600 dark:text-blue-400">
-                {getDayFromDate(items[0].dt_txt)}
+                {getDayFromDate(items[0].dt_txt, lang)}
               </p>
               <img
                 src={getIconUrl(midday.weather[0].icon)}

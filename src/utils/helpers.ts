@@ -8,23 +8,23 @@ export function formatTemp(temp: number): string {
   return `${Math.round(temp)}°`
 }
 
-export function formatDate(timestamp: number): string {
-  return new Date(timestamp * 1000).toLocaleDateString('en-US', {
+export function formatDate(timestamp: number, lang: string = 'en'): string {
+  return new Date(timestamp * 1000).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
   })
 }
 
-export function formatTime(timestamp: number): string {
-  return new Date(timestamp * 1000).toLocaleTimeString('en-US', {
+export function formatTime(timestamp: number, lang: string = 'en'): string {
+  return new Date(timestamp * 1000).toLocaleTimeString(lang === 'es' ? 'es-ES' : 'en-US', {
     hour: '2-digit',
     minute: '2-digit',
   })
 }
 
-export function getDayFromDate(dtTxt: string): string {
-  return new Date(dtTxt).toLocaleDateString('en-US', { weekday: 'long' })
+export function getDayFromDate(dtTxt: string, lang: string = 'en'): string {
+  return new Date(dtTxt).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { weekday: 'long' })
 }
 
 export function groupByDay(

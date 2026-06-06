@@ -22,9 +22,10 @@ const geoApi = axios.create({
 export async function getCurrentWeather(
   city: string,
   units: TemperatureUnit = 'metric',
+  lang?: string,
 ): Promise<CurrentWeatherResponse> {
   const { data } = await api.get<CurrentWeatherResponse>('/weather', {
-    params: { q: city, units },
+    params: { q: city, units, lang },
   })
   return data
 }
@@ -32,9 +33,10 @@ export async function getCurrentWeather(
 export async function getForecast(
   city: string,
   units: TemperatureUnit = 'metric',
+  lang?: string,
 ): Promise<ForecastResponse> {
   const { data } = await api.get<ForecastResponse>('/forecast', {
-    params: { q: city, units },
+    params: { q: city, units, lang },
   })
   return data
 }

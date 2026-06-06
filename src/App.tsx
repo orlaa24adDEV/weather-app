@@ -41,10 +41,14 @@ export default function App() {
     setShowSaved(false)
   }
 
+  const handleSearch = (city: string) => {
+    search(city, lang)
+  }
+
   const handleShowSaved = () => {
     setShowSaved((prev) => {
       if (!prev) {
-        fetchSavedWeather()
+        fetchSavedWeather(lang)
       }
       return !prev
     })
@@ -83,7 +87,7 @@ export default function App() {
         {showSaved ? (
           <>
             <div className="mb-6 flex justify-center">
-              <SearchBar onSearch={search} loading={loading} />
+              <SearchBar onSearch={handleSearch} loading={loading} />
             </div>
             <h2 className="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-4 text-center">
               {t.yourSavedPlaces}
@@ -101,7 +105,7 @@ export default function App() {
                     key={data.id}
                     data={data}
                     onClick={() => {
-                      search(data.name)
+                      handleSearch(data.name)
                       setShowSaved(false)
                     }}
                     onRemove={() => {
@@ -115,7 +119,7 @@ export default function App() {
         ) : currentWeather && !loading ? (
           <>
             <div className="mb-6 flex justify-center">
-              <SearchBar onSearch={search} loading={loading} />
+              <SearchBar onSearch={handleSearch} loading={loading} />
             </div>
             <WeatherCard
               data={currentWeather}
@@ -139,7 +143,7 @@ export default function App() {
           <div className="flex-1 flex items-start justify-center pt-16">
             <div className="text-center">
               <div className="flex justify-center">
-                <SearchBar onSearch={search} loading={loading} />
+                <SearchBar onSearch={handleSearch} loading={loading} />
               </div>
               <div className="mt-10">
                 <h2 className="text-lg font-semibold text-blue-600 dark:text-blue-400 mb-4">

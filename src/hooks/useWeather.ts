@@ -30,14 +30,14 @@ export function useWeather() {
   const [fetchingSaved, setFetchingSaved] = useState(false)
   const [backgroundImage, setBackgroundImage] = useState<string | null>(null)
 
-  const fetchWeather = useCallback(async (searchCity: string, units: TemperatureUnit) => {
+  const fetchWeather = useCallback(async (searchCity: string, units: TemperatureUnit, lang?: string) => {
     if (!searchCity.trim()) return
     setLoading(true)
     setError(false)
     try {
       const [weatherData, forecastData] = await Promise.all([
-        getCurrentWeather(searchCity, units),
-        getForecast(searchCity, units),
+        getCurrentWeather(searchCity, units, lang),
+        getForecast(searchCity, units, lang),
       ])
       setCurrentWeather(weatherData)
       setForecast(forecastData)
@@ -50,10 +50,10 @@ export function useWeather() {
     }
   }, [])
 
-  const search = useCallback((searchCity: string) => {
+  const search = useCallback((searchCity: string, lang?: string) => {
     setCity(searchCity)
     setBackgroundImage(null)
-    fetchWeather(searchCity, unit)
+    fetchWeather(searchCity, unit, lang)
     getCityPhoto(searchCity).then(setBackgroundImage)
   }, [unit, fetchWeather])
 
@@ -81,13 +81,13 @@ export function useWeather() {
     setSavedWeatherData((prev) => prev.filter((d) => d.name !== place))
   }, [])
 
-  const fetchSavedWeather = useCallback(async () => {
+  const fetchSavedWeather = useCallback(async (lang?: string) => {
     const places = loadSavedPlaces()
     if (places.length === 0) return
     setFetchingSaved(true)
     try {
       const results = await Promise.allSettled(
-        places.map((p) => getCurrentWeather(p, unit)),
+        places.map((p) => getCurrentWeather(p, unit, lang)),
       )
       const data: CurrentWeatherResponse[] = []
       for (const r of results) {

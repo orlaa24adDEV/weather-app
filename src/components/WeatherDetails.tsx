@@ -7,7 +7,7 @@ interface WeatherDetailsProps {
 }
 
 export default function WeatherDetails({ data }: WeatherDetailsProps) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const { main, wind, visibility, sys } = data
 
   return (
@@ -30,11 +30,11 @@ export default function WeatherDetails({ data }: WeatherDetailsProps) {
       </div>
       <div className="bg-white/30 backdrop-blur rounded-xl p-4 text-center shadow-sm border border-blue-100/50 transition-all duration-200 hover:scale-[1.05] dark:bg-white/5 dark:border-blue-800/30">
         <span className="block text-xs text-blue-600 dark:text-blue-400 mb-1">{t.sunrise}</span>
-        <span className="text-lg font-semibold text-gray-800 dark:text-white">{formatTime(sys.sunrise)}</span>
+        <span className="text-lg font-semibold text-gray-800 dark:text-white">{formatTime(sys.sunrise, lang)}</span>
       </div>
       <div className="bg-white/30 backdrop-blur rounded-xl p-4 text-center shadow-sm border border-blue-100/50 transition-all duration-200 hover:scale-[1.05] dark:bg-white/5 dark:border-blue-800/30">
         <span className="block text-xs text-blue-600 dark:text-blue-400 mb-1">{t.sunset}</span>
-        <span className="text-lg font-semibold text-gray-800 dark:text-white">{formatTime(sys.sunset)}</span>
+        <span className="text-lg font-semibold text-gray-800 dark:text-white">{formatTime(sys.sunset, lang)}</span>
       </div>
     </div>
   )
